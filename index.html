@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Complaint Box</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #172554;
+}
+
+header {
+    background: #123b72;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(120deg, #123b72, #2879bb);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.hero button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: white;
+    color: #123b72;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container {
+    padding: 45px 8%;
+    text-align: center;
+}
+
+.container h2 {
+    margin-bottom: 25px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.card h3 {
+    margin: 12px 0;
+}
+
+.form-box {
+    background: white;
+    max-width: 550px;
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: 1px solid #ccd5e0;
+    border-radius: 6px;
+}
+
+textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+.submit-btn {
+    background: #1768ad;
+    color: white;
+    padding: 13px;
+    width: 100%;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 15px;
+    color: #1768ad;
+    font-weight: bold;
+}
+
+footer {
+    background: #123b72;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📩 Smart Complaint Box</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#submit">Submit</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Your Voice Matters!</h1>
+    <p>
+        A smarter way to raise complaints.<br>
+        Submit your concerns in your own language
+        and make your community better.
+    </p>
+    <button onclick="document.getElementById('submit').scrollIntoView({behavior:'smooth'})">
+        Submit a Complaint
+    </button>
+</section>
+
+<section class="container" id="features">
+    <h2>Our Features</h2>
+
+    <div class="features">
+        <div class="card">
+            <h3>📝 Easy Submission</h3>
+            <p>Submit complaints through a simple form.</p>
+        </div>
+
+        <div class="card">
+            <h3>🎤 Voice Complaints</h3>
+            <p>Speak your complaint instead of typing.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌐 Multiple Languages</h3>
+            <p>Make complaint submission accessible to everyone.</p>
+        </div>
+
+        <div class="card">
+            <h3>🤖 AI Assistance</h3>
+            <p>Help categorize complaints automatically.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="submit">
+    <h2>Submit Your Complaint</h2>
+
+    <div class="form-box">
+        <form id="complaintForm">
+
+            <label>Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label>Complaint Category</label>
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option>Education</option>
+                <option>Public Services</option>
+                <option>Infrastructure</option>
+                <option>Technology</option>
+                <option>Other</option>
+            </select>
+
+            <label>Your Language</label>
+            <select id="language" required>
+                <option value="">Select language</option>
+                <option>English</option>
+                <option>Telugu</option>
+                <option>Hindi</option>
+                <option>Other</option>
+            </select>
+
+
+<label>Describe Your Complaint</label>
+<textarea id="complaint" placeholder="Write your complaint here..." required></textarea>
+
+<button type="button" onclick="startVoice()" style="margin-bottom:10px;">
+    🎤 Speak Complaint
+</button>
+
+<button class="submit-btn" type="submit">
+    Submit Complaint
+</button>
+
+<p id="result"></p>
+
+</form>
+</div>
+</section>
+
+<footer>
+    <p>Smart Complaint Box | Making Every Voice Count</p>
+</footer>
+
+<script>
+
+function startVoice() {
+    const complaintBox = document.getElementById("complaint");
+    const result = document.getElementById("result");
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        result.innerText = "Speech recognition is not supported. Use Google Chrome.";
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    const language = document.getElementById("language").value;
+
+    const languages = {
+        English: "en-IN",
+        Telugu: "te-IN",
+        Hindi: "hi-IN"
+    };
+
+    recognition.lang = languages[language] || "en-IN";
+    recognition.continuous = false;
+
+    result.innerText = "Listening... Speak your complaint.";
+
+    recognition.onresult = function(event) {
+        complaintBox.value +=
+            (complaintBox.value ? " " : "") +
+            event.results[0][0].transcript;
+
+        result.innerText = "Voice captured successfully!";
+    };
+
+    recognition.onerror = function(event) {
+        result.innerText = "Microphone error: " + event.error;
+    };
+
+    recognition.start();
+}
+
+document.getElementById("complaintForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const complaintID =
+        "SCB" + Math.floor(10000 + Math.random() * 90000);
+
+    document.getElementById("result").textContent =
+        "Demo submission successful! Your ID: " + complaintID;
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
+// Your FIRST startVoice() function stays above
+
+document.getElementById("complaintForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const complaintID = "SCB" + Math.floor(10000 + Math.random() * 90000);
+
+    document.getElementById("result").textContent =
+        "Demo submission successful! Your ID: " + complaintID;
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>// Your FIRST startVoice() function stays above
+
+document.getElementById("complaintForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const complaintID = "SCB" + Math.floor(10000 + Math.random() * 90000);
+
+    document.getElementById("result").textContent =
+        "Demo submission successful! Your ID: " + complaintID;
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
+// Your FIRST startVoice() function stays above
+
+document.getElementById("complaintForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const complaintID = "SCB" + Math.floor(10000 + Math.random() * 90000);
+
+    document.getElementById("result").textContent =
+        "Demo submission successful! Your ID: " + complaintID;
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
+
